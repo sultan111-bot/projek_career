@@ -1,0 +1,144 @@
+/* careers.css - Styling for Career Opportunities Page */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    color: #1a1a1a;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+    background-color: #193cb8;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.topbar h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.subheading {
+    margin-top: 6px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #e0e0e0;
+}
+
+.topbar .logout-btn {
+    background-color: #f6a700;
+    color: #000;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.topbar .logout-btn:hover {
+    background-color: #d49500;
+    transform: scale(1.05);
+}
+  
+  h1 {
+    text-align: center;
+    padding-top: 40px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    position: relative;
+  }
+  
+  h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: #00b6b3;
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+  
+  .career-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  
+  .career-box {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: #e0dfdf solid 0.5px;
+  }
+  
+  .career-box:hover {
+    transform: translateY(-4px);
+  }
+  
+  .career-box img {
+    width: 100px;
+    height: 150px;
+    object-fit: contain;
+    margin-left: 24px;
+    margin-right: 35px;
+    background-color: #fff;
+    padding: 10px;
+   
+  }
+  
+  .career-details {
+    flex: 1;
+    padding: 20px 0;
+  }
+  
+  .career-details h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .career-details h3 a {
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+  
+  .career-details h3 a:hover {
+    color: #0a91a0;
+  }
+  
+  .career-details p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .career-details p strong {
+    color: #1a1a1a;
+  }
+  
+  @media (max-width: 768px) {
+    .career-box {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .career-box img {
+      margin: 20px auto 0;
+    }
+  
+    .career-details {
+      padding: 20px;
+    }
+  }

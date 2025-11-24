@@ -1,0 +1,46 @@
+/* === Career (Biru Utama) === */
+:root{
+    --biru:#1e40af;        /* primary */
+    --biru-2:#3b82f6;      /* accent */
+    --kuning:#facc15;
+    --putih:#fff; --abu:#f5f7fb; --teks:#1f2937; --garis:#e5e7eb;
+  }
+  
+  *{box-sizing:border-box}
+  body{font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--abu);color:var(--teks);}
+  
+  .page-wrap{max-width:1200px;margin:auto;padding:24px;}
+  .page-title{font-weight:700;color:var(--biru);margin:0 0 14px;border-left:8px solid var(--kuning);padding-left:10px}
+  .page-sub{color:#64748b;margin-bottom:18px}
+  
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .input, .select{
+    border:1px solid var(--garis); background:var(--putih); border-radius:12px; padding:10px 12px; outline:none;
+  }
+  .input:focus, .select:focus{border-color:var(--biru-2); box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+  
+  .btn{border:none;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;transition:.18s}
+  .btn-primary{background:var(--biru);color:var(--putih)}
+  .btn-primary:hover{background:#17358c}
+  .btn-warning{background:var(--kuning);color:#1e293b}
+  .btn-warning:hover{background:#fbbf24}
+  .btn-danger{background:#ef4444;color:#fff}
+  .btn-danger:hover{background:#dc2626}
+  
+  .card{background:var(--putih);border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:14px}
+  .table-wrap{overflow:auto;border-radius:16px}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--putih);border-radius:16px;overflow:hidden}
+  thead th{background:var(--biru);color:var(--putih);padding:12px;border:none;text-align:left}
+  tbody td{padding:12px;border-bottom:1px solid var(--garis)}
+  tbody tr:hover{background:#fafcff}
+  tbody tr:last-child td{border-bottom:none}
+  
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600;font-size:.8rem}
+  .badge-open{background:rgba(59,130,246,.15);color:var(--biru-2)}
+  .badge-closed{background:#fee2e2;color:#b91c1c}
+  
+  .pagination{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .page-link{padding:8px 12px;border-radius:10px;background:var(--putih);border:1px solid var(--garis)}
+  .page-link.active{background:var(--biru);color:#fff;border-color:transparent}
+  .page-link:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}
+  

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Test Dropdown</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body style="padding: 20px;">
+  <div class="sidebar" id="sidebarNav" style="position: relative; width: 300px;">
+    <h2><i class="fas fa-tachometer-alt"></i> Test Panel</h2>
+    
+    <nav class="nav-menu">
+      <div class="dropdown">
+        <button class="dropdown-toggle" type="button">
+          <div class="dropdown-icon"><i class="fas fa-plus-circle"></i><span>Test Dropdown 1</span></div>
+          <i class="fas fa-chevron-down dropdown-arrow"></i>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" class="dropdown-item"><i class="fas fa-calendar-plus"></i><span>Item 1</span></a>
+          <a href="#" class="dropdown-item"><i class="fas fa-newspaper"></i><span>Item 2</span></a>
+          <a href="#" class="dropdown-item"><i class="fas fa-briefcase"></i><span>Item 3</span></a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropdown-toggle" type="button">
+          <div class="dropdown-icon"><i class="fas fa-cogs"></i><span>Test Dropdown 2</span></div>
+          <i class="fas fa-chevron-down dropdown-arrow"></i>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" class="dropdown-item"><i class="fas fa-calendar"></i><span>Item A</span></a>
+          <a href="#" class="dropdown-item"><i class="fas fa-newspaper"></i><span>Item B</span></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    console.log('🎯 Test script loaded');
+    
+    const dropdowns = document.querySelectorAll("#sidebarNav .dropdown");
+    console.log('✅ Found', dropdowns.length, 'dropdowns');
+
+    dropdowns.forEach(drop => {
+      const toggle = drop.querySelector(".dropdown-toggle");
+      
+      if (!toggle) {
+        console.warn('⚠️ Dropdown without toggle:', drop);
+        return;
+      }
+      
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        console.log('🖱️ Clicked dropdown');
+        
+        // Close others
+        dropdowns.forEach(d => {
+          if (d !== drop) {
+            d.classList.remove("active");
+          }
+        });
+        
+        // Toggle current
+        drop.classList.toggle("active");
+        console.log(drop.classList.contains("active") ? '✅ Opened' : '❌ Closed');
+      });
+    });
+  });
+  </script>
+</body>
+</html>     

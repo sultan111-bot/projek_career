@@ -1,0 +1,31 @@
+/* === Event (Biru Cerah) === */
+:root{
+    --biru:#2563eb; --biru-2:#1e40af; --kuning:#facc15;
+    --putih:#fff; --abu:#f6f9ff; --teks:#0f172a; --garis:#e6eaf2;
+  }
+  
+  body{font-family:Inter,Segoe UI,sans-serif;background:var(--abu);color:var(--teks)}
+  .page{max-width:1200px;margin:auto;padding:24px}
+  .header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .title{font-weight:800;color:var(--biru);margin:0}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  
+  .btn{border:none;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;transition:.18s}
+  .btn-primary{background:var(--biru);color:#fff}.btn-primary:hover{filter:brightness(.92)}
+  .btn-yellow{background:var(--kuning);color:#1e293b}.btn-yellow:hover{filter:brightness(.95)}
+  .btn-ghost{background:transparent;border:1px solid var(--garis)}.btn-ghost:hover{background:#fff}
+  
+  .searchbar{display:flex;gap:10px;margin-bottom:12px}
+  .input{flex:1;border:1px solid var(--garis);border-radius:12px;padding:10px 12px;background:#fff}
+  .input:focus{border-color:var(--biru);box-shadow:0 0 0 3px rgba(37,99,235,.15);outline:0}
+  
+  .card{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:14px}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  thead th{background:linear-gradient(180deg,var(--biru),#1d4ed8);color:#fff;border:none;padding:12px;text-align:left}
+  tbody td{padding:12px;border-bottom:1px solid var(--garis)}
+  tbody tr:hover{background:#f9fbff}
+  tbody tr:last-child td{border-bottom:none}
+  
+  .tag{padding:6px 10px;border-radius:999px;font-weight:600;font-size:.8rem;background:rgba(250,204,21,.18);color:#8a6d00}
+  .date-pill{padding:6px 10px;border-radius:999px;background:rgba(37,99,235,.12);color:#1d4ed8;font-weight:700}
+  

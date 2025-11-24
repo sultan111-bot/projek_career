@@ -1,0 +1,36 @@
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 0) Kalau file/dir beneran ada, langsung layani
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+# /go/<token> -> go.php?u=<token>
+RewriteRule ^go/([A-Za-z0-9_-]+)$ go.php?u=$1 [L,QSA]
+
+
+  # 1) Redirect file.php -> /file
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+  RewriteRule ^ %1 [R=302,L]
+
+  # 2) Redirect file(.php)? with ?page=slug -> /file/slug
+  #    (menangkap baik 'file.php?page=x' maupun 'file?page=x', plus kalau ada parameter lain)
+  RewriteCond %{QUERY_STRING} (^|&)page=([A-Za-z0-9_-]+)(&|$) [NC]
+  RewriteRule ^([A-Za-z0-9_-]+)(?:\.php)?$ $1/%2? [R=302,L]
+
+  # 3) Layani /file/slug -> file.php?page=slug (rewrite internal)
+  RewriteRule ^([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)/?$ $1.php?page=$2 [L,QSA,NC]
+
+  # 4) Umum: /file -> file.php (rewrite internal)
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^(.+)$ $1.php [L,QSA]
+
+  # 5) Opsional: /index -> /
+  RewriteRule ^index/?$ / [R=302,L]
+</IfModule>
+
+DirectoryIndex index.php
